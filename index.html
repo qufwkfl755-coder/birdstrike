@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>새에게 가장 위험한 창문을 찾아라! - 수업 진행 도우미</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Pretendard / Noto Sans KR / Jua -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: #f4f7f5;
+            color: #1e293b;
+        }
+        .font-title {
+            font-family: 'Jua', sans-serif;
+        }
+        /* 카드 호버 및 클릭 애니메이션 */
+        .num-card {
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .num-card:hover:not(.opened) {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.25);
+        }
+        .num-card:active {
+            transform: scale(0.96);
+        }
+        /* 결과 패널 등장 애니메이션 */
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.95) translateY(10px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-pop {
+            animation: popIn 0.3s ease-out forwards;
+        }
+        /* 활동지 인쇄 스타일 모사 */
+        .worksheet-paper {
+            background-color: #ffffff;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+            border: 1px solid #cbd5e1;
+        }
+        .worksheet-table th, .worksheet-table td {
+            border: 1px solid #475569;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- 상단 네비게이션 바 -->
+    <header class="bg-emerald-700 text-white shadow-md sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row items-center justify-between py-3 gap-3">
+                <!-- 로고 및 타이틀 -->
+                <div class="flex items-center gap-3">
+                    <div class="bg-white text-emerald-700 p-2 rounded-xl shadow-sm">
+                        <i data-lucide="bird" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-title text-xl sm:text-2xl tracking-wide">새에게 가장 위험한 창문을 찾아라!</h1>
+                        <p class="text-xs text-emerald-100 hidden sm:block">조류충돌방지 스티커, 어디부터 붙일 것인가? (1차시)</p>
+                    </div>
+                </div>
+
+                <!-- 페이지 전환 탭 버튼 -->
+                <nav class="flex bg-emerald-800/80 p-1 rounded-xl w-full sm:w-auto justify-center" role="tablist">
+                    <button onclick="switchTab('guide')" id="tab-guide" class="tab-btn flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-bold transition-all bg-white text-emerald-800 shadow-sm">
+                        <i data-lucide="book-open" class="w-4 h-4"></i>
+                        <span>1. 게임 과정</span>
+                    </button>
+                    <button onclick="switchTab('worksheet')" id="tab-worksheet" class="tab-btn flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-bold transition-all text-emerald-100 hover:text-white">
+                        <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+                        <span>2. 활동지 안내</span>
+                    </button>
+                    <button onclick="switchTab('board')" id="tab-board" class="tab-btn flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-bold transition-all text-emerald-100 hover:text-white">
+                        <i data-lucide="layout-grid" class="w-4 h-4"></i>
+                        <span>3. 상황 카드 (1~25)</span>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- 메인 콘텐츠 영역 -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- ========================================================= -->
+        <!-- PAGE 1: 게임 과정 및 창문 카드 안내 페이지                 -->
+        <!-- ========================================================= -->
+        <section id="page-guide" class="space-y-8 animate-pop">
+            <!-- 인트로 배너 -->
+            <div class="bg-gradient-to-r from-emerald-600 to-teal-600 rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden">
+                <div class="relative z-10 max-w-3xl">
+                    <span class="inline-block bg-emerald-900/40 text-emerald-100 text-xs font-bold px-3 py-1 rounded-full mb-3">오늘의 탐구 과제</span>
+                    <h2 class="font-title text-2xl sm:text-4xl mb-3 leading-tight">"새에게 가장 위험한 창문을 찾아라!"</h2>
+                    <p class="text-emerald-50 text-sm sm:text-base leading-relaxed">
+                        새가 유리창에 자꾸 부딪히는 이유를 알아보고, 우리 학교의 6가지 창문(A~F) 중 어떤 창문이 새에게 가장 위험한지 시뮬레이션해 봅시다. 
+                        모든 창문은 <strong>50점</strong>에서 시작하며, <strong>점수가 높을수록 새에게 위험한 창문</strong>입니다!
+                    </p>
+                </div>
+                <i data-lucide="feather" class="w-48 h-48 text-white/10 absolute -right-6 -bottom-8 rotate-12 pointer-events-none"></i>
+            </div>
+
+            <!-- 6가지 창문 유형 소개 -->
+            <div>
+                <h3 class="text-xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+                    <span class="bg-emerald-600 text-white w-7 h-7 rounded-lg flex items-center justify-center text-sm">1</span>
+                    학교의 6가지 창문 카드 (A ~ F)
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="window-types-grid">
+                    <!-- JS로 동적 렌더링 -->
+                </div>
+            </div>
+
+            <!-- 게임 진행 순서 (활동지 1페이지 기준) -->
+            <div>
+                <h3 class="text-xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+                    <span class="bg-emerald-600 text-white w-7 h-7 rounded-lg flex items-center justify-center text-sm">2</span>
+                    게임 진행 순서 및 규칙
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <!-- Step 1 -->
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-black tracking-wider uppercase text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-md">순서 1~3</span>
+                                <i data-lucide="user-check" class="w-5 h-5 text-slate-400"></i>
+                            </div>
+                            <h4 class="font-bold text-lg text-slate-800 mb-2">내 창문 카드 고르기</h4>
+                            <p class="text-sm text-slate-600 leading-relaxed">영상 시청 및 과제 확인 후, 학생마다 <strong>창문 카드(A~F) 중 하나</strong>를 고릅니다. 모든 창문의 <strong>시작 점수는 50점</strong>입니다.</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-emerald-700 font-medium">※ 시작 점수: 모든 창문 50점</div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-black tracking-wider uppercase text-blue-600 bg-blue-50 px-2.5 py-1 rounded-md">순서 4</span>
+                                <i data-lucide="shield-plus" class="w-5 h-5 text-slate-400"></i>
+                            </div>
+                            <h4 class="font-bold text-lg text-slate-800 mb-2">나만의 특수 카드 만들기</h4>
+                            <p class="text-sm text-slate-600 leading-relaxed">내 창문의 위험을 막을 <strong>방어 스킬</strong>을 만듭니다. 게임 중 <strong>한 번만</strong> 쓸 수 있으며, 설명이 구체적이면 상상 속 방법도 인정됩니다!</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-blue-600 font-medium">※ 1회 한정 상황 카드 공격 방어</div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-black tracking-wider uppercase text-amber-600 bg-amber-50 px-2.5 py-1 rounded-md">순서 5~6</span>
+                                <i data-lucide="shuffle" class="w-5 h-5 text-slate-400"></i>
+                            </div>
+                            <h4 class="font-bold text-lg text-slate-800 mb-2">공격하기 & 점수 기록</h4>
+                            <p class="text-sm text-slate-600 leading-relaxed">한 명씩 상황 카드를 고르고 영향을 예측한 뒤 선생님이 점수를 발표합니다. 바뀐 점수를 활동지에 기록합니다. (중복 사용 불가)</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-amber-700 font-medium">※ 25장 모두 사용 후 리셋 가능</div>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-black tracking-wider uppercase text-purple-600 bg-purple-50 px-2.5 py-1 rounded-md">순서 7~8</span>
+                                <i data-lucide="award" class="w-5 h-5 text-slate-400"></i>
+                            </div>
+                            <h4 class="font-bold text-lg text-slate-800 mb-2">점수 계산 및 결정하기</h4>
+                            <p class="text-sm text-slate-600 leading-relaxed">창문별 최종 점수를 계산하고, <strong>위험도가 가장 높은 창문(최고점)</strong>과 <strong>가장 낮은 창문(최저점)</strong>을 정해 스티커 부착 우선순위를 토의합니다.</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-rose-600 font-bold">※ 점수가 높을수록 위험한 창문!</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 하단 이동 버튼 -->
+            <div class="flex justify-end">
+                <button onclick="switchTab('worksheet')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-3 rounded-xl shadow-md flex items-center gap-2 transition-all">
+                    <span>다음: 활동지 작성법 안내 보기</span>
+                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PAGE 2: 활동지 모습 및 작성 방법 설명 페이지               -->
+        <!-- ========================================================= -->
+        <section id="page-worksheet" class="hidden space-y-6 animate-pop">
+            <!-- 상단 안내 컨트롤 바 -->
+            <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-xl font-bold text-slate-800 flex items-center gap-2">
+                        <i data-lucide="edit-3" class="w-5 h-5 text-emerald-600"></i>
+                        활동지 작성 방법 안내
+                    </h2>
+                    <p class="text-sm text-slate-600 mt-1">학생들에게 배부된 활동지(3~4쪽) 화면을 보며 작성 방법을 설명해 주세요.</p>
+                </div>
+                <div class="flex items-center gap-2 bg-slate-100 p-1.5 rounded-xl self-stretch sm:self-auto">
+                    <button onclick="toggleWorksheetExample(false)" id="btn-ws-blank" class="flex-1 sm:flex-initial px-4 py-2 rounded-lg text-sm font-bold bg-white text-slate-800 shadow-sm transition-all">
+                        빈 활동지 보기
+                    </button>
+                    <button onclick="toggleWorksheetExample(true)" id="btn-ws-filled" class="flex-1 sm:flex-initial px-4 py-2 rounded-lg text-sm font-bold text-slate-600 hover:text-emerald-700 transition-all flex items-center justify-center gap-1.5">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i>
+                        <span>작성 예시 보기</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 활동지 시뮬레이션 용지 -->
+            <div class="worksheet-paper rounded-2xl p-5 sm:p-8 max-w-5xl mx-auto relative overflow-hidden">
+                <!-- 활동지 헤더 -->
+                <div class="border-b-2 border-slate-800 pb-4 mb-6 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4">
+                    <div>
+                        <p class="text-xs font-bold text-slate-500">조류충돌 창문 게임 활동지 (3~4쪽)</p>
+                        <h3 class="text-xl sm:text-2xl font-black text-slate-900 mt-1">새에게 가장 위험한 창문을 찾아라!</h3>
+                    </div>
+                    <div class="flex gap-3 text-sm font-bold text-slate-700 bg-slate-100 px-4 py-2 rounded-lg border border-slate-300">
+                        <span>학년/반/이름: <span id="ws-team" class="text-blue-600 underline decoration-dotted">____________</span></span>
+                        <span>시작 점수: <span class="text-rose-600">모든 창문 50점</span></span>
+                    </div>
+                </div>
+
+                <!-- 활동지 3페이지: 나만의 특수 카드 양식 -->
+                <div class="bg-blue-50/60 border-2 border-blue-300 rounded-2xl p-5 mb-8">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-3 border-b border-blue-200">
+                        <div>
+                            <h4 class="font-black text-lg text-blue-950 flex items-center gap-2">
+                                <span class="bg-blue-700 text-white text-xs px-2.5 py-0.5 rounded-md">활동지 3쪽</span>
+                                나만의 특수 카드
+                            </h4>
+                            <p class="text-xs text-blue-800 mt-0.5">내 창문을 지킬 방어 스킬을 만들어 보세요. 상상력을 발휘해도 좋아요! (게임 중 1회 사용 가능)</p>
+                        </div>
+                        <div class="bg-white px-3.5 py-1.5 rounded-lg border border-blue-300 text-sm font-bold text-slate-700">
+                            내 창문: <span id="ws-win-1" class="text-emerald-700 font-black">____________</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-white p-3.5 rounded-xl border border-blue-200">
+                            <span class="text-xs font-bold text-blue-700 block mb-1.5">① 막고 싶은 상황</span>
+                            <div id="ws-block-target" class="min-h-[56px] flex items-center text-sm text-slate-400">
+                                (예: 내 창문의 위험 점수가 크게 오르는 상황 적기)
+                            </div>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-xl border border-blue-200">
+                            <span class="text-xs font-bold text-blue-700 block mb-1.5">② 방어 스킬 (상황 카드의 공격을 어떻게 막을 것인가)</span>
+                            <div id="ws-skill-box" class="min-h-[56px] flex items-center text-sm text-slate-400">
+                                (예: 구체적인 방어 방법과 원리 적기)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 활동지 4페이지: 게임 기록지 (창문 A~F 전체 점수 기록) -->
+                <div>
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
+                        <h4 class="font-black text-lg text-slate-800 flex items-center gap-2">
+                            <span class="bg-slate-800 text-white text-xs px-2.5 py-0.5 rounded-md">활동지 4쪽</span>
+                            게임 기록지 (바뀐 점수를 적어 보세요)
+                            <span id="ws-virtual-badge" class="hidden bg-amber-100 text-amber-800 border border-amber-300 text-xs px-2.5 py-0.5 rounded-full">연습용 가상 예시 (실제 게임 점수와 무관)</span>
+                        </h4>
+                        <span class="text-xs text-rose-600 font-bold">※ 점수가 높을수록 새에게 위험합니다!</span>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-center text-xs sm:text-sm worksheet-table bg-white">
+                            <thead class="bg-slate-100 font-bold text-slate-800">
+                                <tr>
+                                    <th class="py-2 px-1.5 w-14">차례</th>
+                                    <th class="py-2 px-2 w-28">상황 카드</th>
+                                    <th class="py-2 px-1.5">A<br><span class="text-[11px] font-normal">급식실</span></th>
+                                    <th class="py-2 px-1.5">B<br><span class="text-[11px] font-normal">연결통로</span></th>
+                                    <th class="py-2 px-1.5">C<br><span class="text-[11px] font-normal">도서관</span></th>
+                                    <th class="py-2 px-1.5">D<br><span class="text-[11px] font-normal">교실</span></th>
+                                    <th class="py-2 px-1.5">E<br><span class="text-[11px] font-normal">현관</span></th>
+                                    <th class="py-2 px-1.5">F<br><span class="text-[11px] font-normal">계단</span></th>
+                                </tr>
+                            </thead>
+                            <tbody id="ws-table-body">
+                                <!-- JS로 렌더링 -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 작성 팁 말풍선 (예시 활성화 시 표시) -->
+                <div id="ws-example-note" class="hidden mt-5 bg-amber-50 border border-amber-300 rounded-xl p-4 text-sm text-amber-900 flex items-start gap-3">
+                    <i data-lucide="lightbulb" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5"></i>
+                    <div>
+                        <p class="font-bold">선생님 설명 포인트 (가상 시나리오 예시 기준):</p>
+                        <ul class="list-disc list-inside mt-1 space-y-1 text-xs sm:text-sm">
+                            <li>위 표는 실제 1~25번 카드가 아닌 <strong>기록 연습용 가상 상황(예시 ①~③)</strong>을 적용한 모습입니다.</li>
+                            <li>모든 창문은 <strong>50점</strong>에서 시작하며, 바뀐 점수를 누적해서 계산해 적습니다.</li>
+                            <li>예시에서 <strong>C 도서관 창문</strong>을 고른 학생이 <strong>예시 ①(외계인 숲 홀로그램, +2점)</strong> 공격을 받았을 때, 미리 만든 <strong>특수 카드</strong>를 사용해 C 창문의 점수 상승을 방어한 모습입니다!</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 하단 이동 버튼 -->
+            <div class="flex justify-between max-w-5xl mx-auto">
+                <button onclick="switchTab('guide')" class="bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 font-bold px-5 py-3 rounded-xl flex items-center gap-2 transition-all">
+                    <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                    <span>이전: 게임 과정</span>
+                </button>
+                <button onclick="switchTab('board')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-3 rounded-xl shadow-md flex items-center gap-2 transition-all">
+                    <span>게임 시작: 상황 카드 (1~25) 열기</span>
+                    <i data-lucide="play" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PAGE 3: 상황 1~25 무작위 선택 및 창문별 점수 가감 화면     -->
+        <!-- ========================================================= -->
+        <section id="page-board" class="hidden space-y-6 animate-pop">
+            <!-- 상단 컨트롤 헤더 -->
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <span class="bg-emerald-100 text-emerald-800 font-black px-3 py-1.5 rounded-xl text-sm">
+                        진행 현황: <span id="opened-count">0</span> / 25
+                    </span>
+                    <p class="text-sm text-slate-600 hidden md:block">학생이 고른 번호를 클릭하거나 <strong>무작위 뽑기</strong> 버튼을 누르세요.</p>
+                </div>
+                <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+                    <button onclick="pickRandomSituation()" id="btn-random-pick" class="flex-1 sm:flex-initial bg-amber-500 hover:bg-amber-600 text-white font-bold px-4 py-2.5 rounded-xl shadow-sm flex items-center justify-center gap-2 transition-all">
+                        <i data-lucide="dices" class="w-5 h-5"></i>
+                        <span>무작위 번호 뽑기</span>
+                    </button>
+                    <button onclick="openResetConfirm()" class="bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-600 border border-slate-200 font-bold px-3.5 py-2.5 rounded-xl flex items-center gap-1.5 transition-all" title="전체 초기화">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                        <span class="text-sm">초기화</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 메인 2단 그리드: 좌측(1~25 번호판) / 우측(선택된 상황 상세 및 점수 변화) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                
+                <!-- 좌측: 1~25 상황 번호 그리드 (5x5) -->
+                <div class="lg:col-span-5 bg-white p-5 rounded-3xl border border-slate-200 shadow-sm">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-bold text-slate-800 flex items-center gap-2">
+                            <i data-lucide="grid" class="w-5 h-5 text-emerald-600"></i>
+                            상황 카드 번호 (1 ~ 25)
+                        </h3>
+                        <span class="text-xs text-slate-400">클릭 시 점수 공개</span>
+                    </div>
+                    
+                    <div id="number-grid" class="grid grid-cols-5 gap-2.5 sm:gap-3">
+                        <!-- JS로 1~25 버튼 렌더링 -->
+                    </div>
+
+                    <!-- 범례 -->
+                    <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-center gap-4 text-xs text-slate-500">
+                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-emerald-50 border border-emerald-300 inline-block"></span> 미선택 카드</span>
+                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-slate-200 border border-slate-300 inline-block"></span> 확인 완료</span>
+                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-amber-400 inline-block"></span> 현재 선택</span>
+                    </div>
+                </div>
+
+                <!-- 우측: 선택된 상황 카드 상세 및 창문별 점수 가감 결과 -->
+                <div class="lg:col-span-7">
+                    <!-- 초기 안내 상태 (아무 번호도 선택하지 않았을 때) -->
+                    <div id="situation-empty-state" class="bg-white rounded-3xl border-2 border-dashed border-slate-300 p-10 text-center flex flex-col items-center justify-center min-h-[420px]">
+                        <div class="w-20 h-20 bg-emerald-50 text-emerald-600 rounded-full flex items-center justify-center mb-4">
+                            <i data-lucide="mouse-pointer-click" class="w-10 h-10"></i>
+                        </div>
+                        <h3 class="font-title text-2xl text-slate-700 mb-2">상황 번호를 선택해 주세요!</h3>
+                        <p class="text-slate-500 text-sm max-w-md leading-relaxed">
+                            왼쪽 번호판에서 학생이 뽑은 <strong>1~25번 중 하나</strong>를 클릭하면,<br>
+                            해당 상황 카드의 내용과 <strong>창문 A~F의 점수 변화</strong>가 크게 표시됩니다.
+                        </p>
+                    </div>
+
+                    <!-- 상황 카드 결과 표시 패널 -->
+                    <div id="situation-detail-panel" class="hidden bg-white rounded-3xl border border-slate-200 shadow-lg overflow-hidden animate-pop">
+                        <!-- 상황 카드 헤더 -->
+                        <div class="bg-slate-900 text-white p-6 relative">
+                            <div class="flex items-center justify-between gap-3 mb-3">
+                                <span id="detail-badge" class="bg-amber-400 text-slate-950 font-black text-sm px-3.5 py-1 rounded-full">
+                                    상황 #1
+                                </span>
+                                <span id="detail-category" class="text-xs font-bold text-slate-300 bg-slate-800 px-3 py-1 rounded-full">
+                                    반사·기상 요인
+                                </span>
+                            </div>
+                            <h3 id="detail-title" class="font-title text-2xl sm:text-3xl text-white leading-snug mb-2">
+                                상황 제목
+                            </h3>
+                            <p id="detail-desc" class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                                상황 상세 설명이 여기에 표시됩니다.
+                            </p>
+                        </div>
+
+                        <!-- 창문별 점수 가감 결과 리스트 -->
+                        <div class="p-6 bg-slate-50/70">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                                <h4 class="font-bold text-slate-800 flex items-center gap-2">
+                                    <i data-lucide="calculator" class="w-5 h-5 text-emerald-600"></i>
+                                    창문별 위험 점수 변화 (활동지에 반영하세요!)
+                                </h4>
+                                <div class="flex items-center gap-2 text-xs font-bold">
+                                    <span class="text-rose-600 bg-rose-50 px-2 py-0.5 rounded border border-rose-200">+ 위험 증가</span>
+                                    <span class="text-blue-600 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">- 위험 감소</span>
+                                </div>
+                            </div>
+
+                            <div id="detail-scores-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <!-- JS로 6개 창문 점수 카드 렌더링 -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 하단: 지금까지 뽑은 상황 기록 히스토리 -->
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
+                    <i data-lucide="history" class="w-4 h-4"></i>
+                    지금까지 공개된 상황 순서 (클릭하면 다시 볼 수 있습니다)
+                </h4>
+                <div id="history-strip" class="flex flex-wrap gap-2 min-h-[32px] items-center">
+                    <span class="text-xs text-slate-400">아직 선택된 상황 카드가 없습니다.</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 커스텀 초기화 확인 모달 (alert/confirm 대체) -->
+    <div id="reset-modal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl animate-pop">
+            <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mb-4">
+                <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mb-2">진행 기록을 초기화할까요?</h3>
+            <p class="text-sm text-slate-600 mb-6">지금까지 열어본 1~25번 상황 카드 기록이 모두 초기화되어 처음부터 다시 시작합니다.</p>
+            <div class="flex gap-2 justify-end">
+                <button onclick="closeResetConfirm()" class="px-4 py-2 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100">취소</button>
+                <button onclick="confirmResetBoard()" class="px-4 py-2 rounded-xl text-sm font-bold bg-rose-600 hover:bg-rose-700 text-white shadow-sm">네, 초기화합니다</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 토스트 알림 메시지 -->
+    <div id="toast-msg" class="hidden fixed bottom-5 right-5 bg-slate-800 text-white text-sm font-bold px-4 py-3 rounded-xl shadow-lg z-50 flex items-center gap-2">
+        <i data-lucide="info" class="w-4 h-4 text-amber-400"></i>
+        <span id="toast-text">알림</span>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. 데이터 정의: 활동지 기준 창문 A~F 및 1~25번 상황 카드 + 교사용 점수표
+        // =========================================================================
+        const WINDOW_TYPES = [
+            {
+                id: 'winA',
+                code: 'A',
+                name: '급식실 창문',
+                shortName: '큰 유리창, 창 앞에 나무가 있음',
+                icon: 'utensils',
+                color: 'sky',
+                cost: '시작 50점',
+                desc: '큰 유리창으로 되어 있으며, 창문 바로 앞에 나무가 있어 새들이 자주 찾아오는 곳입니다.'
+            },
+            {
+                id: 'winB',
+                code: 'B',
+                name: '연결통로 창문',
+                shortName: '양쪽이 유리라 반대편이 보임',
+                icon: 'columns',
+                color: 'indigo',
+                cost: '시작 50점',
+                desc: '건물과 건물을 잇는 통로로, 양쪽이 투명한 유리라 반대편 풍경이 그대로 뚫려 보입니다.'
+            },
+            {
+                id: 'winC',
+                code: 'C',
+                name: '도서관 창문',
+                shortName: '통유리, 하늘이 비침',
+                icon: 'book-open',
+                color: 'emerald',
+                cost: '시작 50점',
+                desc: '넓은 통유리 구조로 되어 있어 맑은 날 하늘과 구름이 거울처럼 선명하게 비칩니다.'
+            },
+            {
+                id: 'winD',
+                code: 'D',
+                name: '교실 창문',
+                shortName: '작은 창, 방충망이 있음',
+                icon: 'grid',
+                color: 'violet',
+                cost: '시작 50점',
+                desc: '일반 교실의 작은 창문으로, 현재 바깥쪽에 방충망이 설치되어 있습니다.'
+            },
+            {
+                id: 'winE',
+                code: 'E',
+                name: '현관 창문',
+                shortName: '연못 근처의 유리문',
+                icon: 'door-open',
+                color: 'amber',
+                cost: '시작 50점',
+                desc: '학교 현관 출입구 쪽의 큰 유리문으로, 바로 근처에 작은 연못이 위치해 있습니다.'
+            },
+            {
+                id: 'winF',
+                code: 'F',
+                name: '계단 창문',
+                shortName: '뒷산을 향한 창, 아래에서 깃털 발견',
+                icon: 'trees',
+                color: 'teal',
+                cost: '시작 50점',
+                desc: '숲이 우거진 뒷산을 마주 보고 있는 계단실 창문으로, 창문 아래에서 새 깃털이 발견되었습니다.'
+            }
+        ];
+
+        // 1~25번 상황 카드 및 교사용 점수표 (+ 위험 증가, - 위험 감소, 0 변화 없음)
+        const SITUATION_CARDS = [
+            {
+                id: 1,
+                category: '반사·기상',
+                title: '맑은 날, 유리에 하늘과 구름이 선명하게 비친다',
+                desc: '하늘이 비치는 통유리 구조인 도서관 창문(C)과 큰 유리창인 급식실 창문(A)이 거울처럼 하늘을 반사해 새가 열린 공간으로 착각하기 쉽습니다.',
+                scores: { winA: 1, winB: 0, winC: 3, winD: 0, winE: 0, winF: 0 }
+            },
+            {
+                id: 2,
+                category: '반사·자연',
+                title: '해 질 무렵, 유리에 건너편 숲이 거울처럼 비친다',
+                desc: '뒷산을 마주 본 계단 창문(F)과 넓은 통유리인 도서관 창문(C)에 주변 숲 풍경이 비쳐 새들이 숲으로 날아들려다 충돌할 위험이 커집니다.',
+                scores: { winA: 0, winB: 0, winC: 1, winD: 0, winE: 0, winF: 3 }
+            },
+            {
+                id: 3,
+                category: '투명·구조',
+                title: '유리 너머 반대편 하늘이 그대로 보인다',
+                desc: '양쪽이 투명한 유리로 되어 있는 연결통로 창문(B)은 너머의 하늘과 풍경이 그대로 뚫려 보여 새가 통과할 수 있는 길로 오인하게 됩니다.',
+                scores: { winA: 0, winB: 3, winC: 0, winD: 0, winE: 0, winF: 0 }
+            },
+            {
+                id: 4,
+                category: '건축·면적',
+                title: '공사로 유리 면적이 넓어졌다',
+                desc: '원래 유리창이 큰 급식실(A)과 통유리 구조인 도서관 창문(C)의 유리 면적이 더욱 넓어지면서 새가 부딪힐 수 있는 위험 면적이 커졌습니다.',
+                scores: { winA: 1, winB: 0, winC: 2, winD: 0, winE: 0, winF: 0 }
+            },
+            {
+                id: 5,
+                category: '생태·먹이',
+                title: '창 앞 나무에 열매가 열려 새가 모여든다',
+                desc: '창 앞에 나무가 있는 급식실(A)과 뒷산 숲과 인접한 계단 창문(F) 주변으로 먹이를 찾는 새들이 몰려들면서 유리창 충돌 빈도가 높아집니다.',
+                scores: { winA: 2, winB: 0, winC: 0, winD: 0, winE: 0, winF: 1 }
+            },
+            {
+                id: 6,
+                category: '생태·환경',
+                title: '창 가까이의 나뭇가지가 무성해졌다',
+                desc: '나무가 바로 앞에 있는 급식실(A)과 뒷산 나무들과 맞닿은 계단 창문(F) 근처에서 새들이 나뭇가지 사이를 오가다 유리에 부딪힐 위험이 증가합니다.',
+                scores: { winA: 2, winB: 0, winC: 0, winD: 0, winE: 0, winF: 1 }
+            },
+            {
+                id: 7,
+                category: '실내·투명',
+                title: '창 안쪽의 큰 화분들이 밖에서도 잘 보인다',
+                desc: '투명한 통유리 구조인 연결통로(B)와 도서관 창문(C) 너머로 실내 식물이 비치면서, 새들이 안쪽 나무에 앉으려고 날아들다 충돌할 수 있습니다.',
+                scores: { winA: 0, winB: 1, winC: 1, winD: 0, winE: 0, winF: 0 }
+            },
+            {
+                id: 8,
+                category: '기상·서식지',
+                title: '비가 온 뒤 창 앞에 물웅덩이가 생겼다',
+                desc: '연못 근처에 위치한 현관 유리문(E) 주변에 물웅덩이까지 생기면서 물을 마시거나 목욕하러 오는 새들이 집중되어 충돌 위험이 높아집니다.',
+                scores: { winA: 0, winB: 0, winC: 0, winD: 0, winE: 2, winF: 0 }
+            },
+            {
+                id: 9,
+                category: '생태·먹이',
+                title: '음식 부스러기를 먹으러 새들이 찾아온다',
+                desc: '음식물이 오가는 급식실 창문(A)과 학생들이 드나드는 현관 유리문(E) 주변으로 먹이를 찾아 새들이 모여들면서 충돌 가능성이 커집니다.',
+                scores: { winA: 1, winB: 0, winC: 0, winD: 0, winE: 1, winF: 0 }
+            },
+            {
+                id: 10,
+                category: '생태·계절',
+                title: '철새 이동 시기에 새 떼가 날아왔다',
+                desc: '물가(연못) 근처인 현관 창문(E)과 숲(뒷산)을 향한 계단 창문(F)은 철새들이 쉬어가기 좋은 환경이라 이동 시기에 충돌 위험이 크게 오릅니다.',
+                scores: { winA: 0, winB: 0, winC: 0, winD: 0, winE: 2, winF: 2 }
+            },
+            {
+                id: 11,
+                category: '야간·조명',
+                title: '밤늦게까지 실내 불을 환하게 켜 둔다',
+                desc: '밤에도 불이 켜져 있기 쉬운 연결통로(B), 도서관(C), 교실 창문(D)은 야간에 이동하는 새들이 불빛에 이끌려 날아들 위험이 생깁니다.',
+                scores: { winA: 0, winB: 1, winC: 1, winD: 1, winE: 0, winF: 0 }
+            },
+            {
+                id: 12,
+                category: '충돌 증거',
+                title: '유리에 새가 부딪힌 흔적(깃털, 자국)이 발견됐다',
+                desc: '반대편이 뚫려 보이는 연결통로(B)와 이미 깃털이 발견된 뒷산 쪽 계단 창문(F)에서 실제 충돌 흔적이 확인되어 즉각적인 조치가 필요한 위험 창문임이 드러났습니다.',
+                scores: { winA: 0, winB: 3, winC: 0, winD: 0, winE: 0, winF: 3 }
+            },
+            {
+                id: 13,
+                category: '유지·관리',
+                title: '아이들이 장난치며 유리에 손자국을 냈다',
+                desc: '작은 손자국 정도는 유리의 투명도나 반사를 크게 가리지 못해 새들이 장애물로 인식하기 어려우므로 모든 창문의 위험도에 변화가 없습니다.',
+                scores: { winA: 0, winB: 0, winC: 0, winD: 0, winE: 0, winF: 0 }
+            },
+            {
+                id: 14,
+                category: '예방·저감',
+                title: '창 바깥에 그물망(방충망)을 새로 설치했다',
+                desc: '나무와 맞닿아 위험도가 높던 급식실(A)과 계단 창문(F) 바깥에 그물망을 설치하면 유리의 빛 반사가 줄고 완충 역할을 해 위험도가 크게 낮아집니다.',
+                scores: { winA: -3, winB: 0, winC: 0, winD: 0, winE: 0, winF: -3 }
+            },
+            {
+                id: 15,
+                category: '예방·저감',
+                title: '축제 홍보 포스터를 유리 바깥면에 빽빽하게 붙였다',
+                desc: '유리 바깥면에 포스터를 촘촘히 붙이면 새들이 현관 유리문(E)을 투명한 통로가 아닌 막힌 벽으로 인식하게 되어 충돌 위험이 줄어듭니다.',
+                scores: { winA: 0, winB: 0, winC: 0, winD: 0, winE: -2, winF: 0 }
+            },
+            {
+                id: 16,
+                category: '예방·저감',
+                title: '유리 바깥면에 무늬(스티커, 점, 줄)를 촘촘하게 넣었다',
+                desc: '투명성과 반사가 심했던 연결통로(B)와 도서관 통유리(C) 바깥면에 촘촘한 무늬를 넣으면 새가 유리의 존재를 명확히 인지해 위험도가 크게 감소합니다.',
+                scores: { winA: 0, winB: -2, winC: -3, winD: 0, winE: 0, winF: 0 }
+            },
+            {
+                id: 17,
+                category: '사고·놀람',
+                title: '체육 시간에 날아온 공에 놀라 새들이 갑자기 날아오른다',
+                desc: '운동장과 가까운 급식실(A)과 현관 유리문(E) 주변에 머물던 새들이 갑작스러운 소음과 움직임에 놀라 당황해 날아오르다 유리에 부딪힐 수 있습니다.',
+                scores: { winA: 1, winB: 0, winC: 0, winD: 0, winE: 1, winF: 0 }
+            },
+            {
+                id: 18,
+                category: '예방·저감',
+                title: '유리의 반사를 줄이는 바깥 차양을 설치했다',
+                desc: '바깥 차양이 햇빛을 가려주면서 하늘과 주변 풍경이 거울처럼 비치던 도서관 창문(C)과 현관 유리문(E)의 반사 위험이 줄어듭니다.',
+                scores: { winA: 0, winB: 0, winC: -1, winD: 0, winE: -1, winF: 0 }
+            },
+            {
+                id: 19,
+                category: '예방·저감',
+                title: '밤에는 불을 끄거나 블라인드를 내린다',
+                desc: '야간에 실내 불빛이 밖으로 새어 나가는 것을 막아주어 연결통로(B)와 도서관 창문(C)으로 새들이 유인되어 충돌하는 위험을 낮춰줍니다.',
+                scores: { winA: 0, winB: -1, winC: -1, winD: 0, winE: 0, winF: 0 }
+            },
+            {
+                id: 20,
+                category: '예방·저감',
+                title: '창 앞의 새 먹이통을 멀리 옮겼다',
+                desc: '창문 바로 근처로 새들을 불러모으던 먹이 유인이 사라지면서 급식실 창문(A)과 현관 유리문(E) 주변의 충돌 위험이 감소합니다.',
+                scores: { winA: -1, winB: 0, winC: 0, winD: 0, winE: -1, winF: 0 }
+            },
+            {
+                id: 21,
+                category: '유지·관리',
+                title: '방충망을 청소하려고 떼어 냈다',
+                desc: '그동안 방충망 덕분에 빛 반사가 줄고 안전했던 교실 창문(D)에서 방충망이 사라지면서 투명한 유리가 그대로 노출되어 위험도가 크게 오릅니다.',
+                scores: { winA: 0, winB: 0, winC: 0, winD: 3, winE: 0, winF: 0 }
+            },
+            {
+                id: 22,
+                category: '유지·관리',
+                title: '대청소 날, 유리를 닦아 아주 깨끗해졌다',
+                desc: '유리가 깨끗해질수록 투명도와 거울 반사 효과가 더욱 선명해져 급식실(A), 도서관(C), 교실(D), 현관(E) 창문을 새가 알아보기 어려워집니다.',
+                scores: { winA: 1, winB: 0, winC: 1, winD: 1, winE: 1, winF: 0 }
+            },
+            {
+                id: 23,
+                category: '실내·투명',
+                title: '유리문 너머 안쪽 정원이 훤히 보인다',
+                desc: '현관 유리문(E) 너머로 안쪽 정원의 녹지가 훤히 들여다보이면 새들이 바깥 자연과 이어진 공간으로 착각해 유리문으로 돌진할 위험이 커집니다.',
+                scores: { winA: 0, winB: 0, winC: 0, winD: 0, winE: 2, winF: 0 }
+            },
+            {
+                id: 24,
+                category: '생태·먹이',
+                title: '환경 동아리가 창 가까이에 새 모이대를 설치했다',
+                desc: '창 앞에 나무가 있는 급식실 창문(A) 가까이에 모이대까지 설치되면 새들이 유리창 바로 앞까지 자주 드나들게 되어 충돌 위험이 높아집니다.',
+                scores: { winA: 2, winB: 0, winC: 0, winD: 0, winE: 0, winF: 0 }
+            },
+            {
+                id: 25,
+                category: '예방·저감',
+                title: '유리 안쪽에 단열 에어캡(뽁뽁이)을 붙였다',
+                desc: '불투명한 에어캡이 유리 너머 반대편 풍경을 가려주면서, 양쪽이 뚫려 보이던 연결통로 창문(B)의 착시 현상을 줄여 위험도를 낮춰줍니다.',
+                scores: { winA: 0, winB: -1, winC: 0, winD: 0, winE: 0, winF: 0 }
+            }
+        ];
+
+        // =========================================================================
+        // 2. 상태 관리 변수
+        // =========================================================================
+        let openedCards = new Set(); // 이미 열어본 카드 번호 저장
+        let historyOrder = [];       // 뽑은 순서 기록
+        let currentCardId = null;    // 현재 화면에 크게 표시 중인 카드 ID
+
+        // =========================================================================
+        // 3. 초기화 및 렌더링 함수
+        // =========================================================================
+        document.addEventListener('DOMContentLoaded', () => {
+            renderWindowTypesGuide();
+            renderWorksheetTable(false);
+            renderNumberGrid();
+            lucide.createIcons();
+        });
+
+        // 상단 탭 전환 함수
+        function switchTab(tabName) {
+            const pages = ['guide', 'worksheet', 'board'];
+            pages.forEach(p => {
+                const pageEl = document.getElementById(`page-${p}`);
+                const tabEl = document.getElementById(`tab-${p}`);
+                if (p === tabName) {
+                    pageEl.classList.remove('hidden');
+                    tabEl.classList.add('bg-white', 'text-emerald-800', 'shadow-sm');
+                    tabEl.classList.remove('text-emerald-100', 'hover:text-white');
+                } else {
+                    pageEl.classList.add('hidden');
+                    tabEl.classList.remove('bg-white', 'text-emerald-800', 'shadow-sm');
+                    tabEl.classList.add('text-emerald-100', 'hover:text-white');
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            lucide.createIcons();
+        }
+
+        // PAGE 1: 6가지 창문 유형 카드 렌더링
+        function renderWindowTypesGuide() {
+            const grid = document.getElementById('window-types-grid');
+            const colorMap = {
+                sky: 'bg-sky-50 text-sky-700 border-sky-200',
+                indigo: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+                emerald: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+                violet: 'bg-violet-50 text-violet-700 border-violet-200',
+                amber: 'bg-amber-50 text-amber-700 border-amber-200',
+                teal: 'bg-teal-50 text-teal-700 border-teal-200'
+            };
+
+            grid.innerHTML = WINDOW_TYPES.map(win => `
+                <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-2">
+                                <span class="w-8 h-8 rounded-lg bg-slate-800 text-white font-black flex items-center justify-center text-sm">${win.code}</span>
+                                <span class="px-2.5 py-1 rounded-lg border text-xs font-bold flex items-center gap-1.5 ${colorMap[win.color]}">
+                                    <i data-lucide="${win.icon}" class="w-3.5 h-3.5"></i>
+                                    ${win.shortName}
+                                </span>
+                            </div>
+                            <span class="text-xs font-bold text-slate-400 bg-slate-100 px-2.5 py-1 rounded-md">${win.cost}</span>
+                        </div>
+                        <h4 class="font-bold text-lg text-slate-800 mb-1.5">${win.name}</h4>
+                        <p class="text-sm text-slate-600 leading-relaxed">${win.desc}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // PAGE 2: 활동지 예시 토글 및 테이블 렌더링
+        function toggleWorksheetExample(isFilled) {
+            const btnBlank = document.getElementById('btn-ws-blank');
+            const btnFilled = document.getElementById('btn-ws-filled');
+            const note = document.getElementById('ws-example-note');
+            const virtualBadge = document.getElementById('ws-virtual-badge');
+            const winBox = document.getElementById('ws-win-1');
+            const blockTarget = document.getElementById('ws-block-target');
+            const skillBox = document.getElementById('ws-skill-box');
+
+            if (isFilled) {
+                btnFilled.classList.add('bg-white', 'text-emerald-700', 'shadow-sm');
+                btnFilled.classList.remove('text-slate-600');
+                btnBlank.classList.remove('bg-white', 'text-slate-800', 'shadow-sm');
+                btnBlank.classList.add('text-slate-600');
+                note.classList.remove('hidden');
+                virtualBadge.classList.remove('hidden');
+
+                document.getElementById('ws-team').textContent = '5학년 2반 김하늘';
+                winBox.textContent = 'C 도서관 창문 (예시 선택)';
+                blockTarget.innerHTML = '<span class="text-slate-800 font-bold">[가상 예시] 외계인이 유리창에 거대한 우주 숲 홀로그램을 쏘는 상황!</span>';
+                skillBox.innerHTML = '<span class="text-blue-900 font-bold">[무지개 보호막 발동] 홀로그램 대신 무지개 빛깔 방어막이 펼쳐져 새들이 창문임을 알아차리고 안전하게 피해 간다!</span>';
+            } else {
+                btnBlank.classList.add('bg-white', 'text-slate-800', 'shadow-sm');
+                btnBlank.classList.remove('text-slate-600');
+                btnFilled.classList.remove('bg-white', 'text-emerald-700', 'shadow-sm');
+                btnFilled.classList.add('text-slate-600');
+                note.classList.add('hidden');
+                virtualBadge.classList.add('hidden');
+
+                document.getElementById('ws-team').textContent = '____________';
+                winBox.textContent = '____________';
+                blockTarget.innerHTML = '(예: 내 창문의 위험 점수가 크게 오르는 상황 적기)';
+                skillBox.innerHTML = '(예: 구체적인 방어 방법과 원리 적기)';
+            }
+
+            renderWorksheetTable(isFilled);
+        }
+
+        function renderWorksheetTable(isFilled) {
+            const tbody = document.getElementById('ws-table-body');
+            // 시작 행 (모든 창문 50점)
+            let html = `
+                <tr class="h-9 bg-amber-50/70 font-bold text-slate-800">
+                    <td class="bg-slate-100">시작</td>
+                    <td>-</td>
+                    <td>50점</td>
+                    <td>50점</td>
+                    <td>50점</td>
+                    <td>50점</td>
+                    <td>50점</td>
+                    <td>50점</td>
+                </tr>
+            `;
+
+            // 실제 1~25번 카드와 겹치지 않는 가상 시나리오 예시 데이터
+            const sampleRows = [
+                { turn: '1', card: '예시① (숲 홀로그램)', a: '51 (+1)', b: '50', c: '50 (🛡️방어!)', d: '50', e: '52 (+2)', f: '50' },
+                { turn: '2', card: '예시② (투명 망토 덮기)', a: '51', b: '52 (+2)', c: '50', d: '51 (+1)', e: '52', f: '50' },
+                { turn: '3', card: '예시③ (음파 방어막)', a: '49 (-2)', b: '52', c: '48 (-2)', d: '51', e: '52', f: '49 (-1)' },
+                { turn: '4', card: '', a: '', b: '', c: '', d: '', e: '', f: '' },
+                { turn: '5', card: '', a: '', b: '', c: '', d: '', e: '', f: '' },
+                { turn: '6', card: '', a: '', b: '', c: '', d: '', e: '', f: '' }
+            ];
+
+            for (let i = 0; i < 6; i++) {
+                const r = isFilled ? sampleRows[i] : { turn: `${i + 1}`, card: '', a: '', b: '', c: '', d: '', e: '', f: '' };
+                const styleCell = (val) => {
+                    if (!val) return '';
+                    if (val.includes('+')) return `<span class="text-rose-600 font-bold">${val}</span>`;
+                    if (val.includes('-')) return `<span class="text-blue-600 font-bold">${val}</span>`;
+                    if (val.includes('방어')) return `<span class="text-emerald-700 font-black bg-emerald-100 px-1.5 py-0.5 rounded">${val}</span>`;
+                    return `<span class="text-slate-600">${val}</span>`;
+                };
+
+                html += `
+                    <tr class="h-9">
+                        <td class="font-bold bg-slate-50">${r.turn}</td>
+                        <td class="text-xs font-medium text-slate-700">${r.card}</td>
+                        <td>${styleCell(r.a)}</td>
+                        <td>${styleCell(r.b)}</td>
+                        <td class="bg-blue-50/30">${styleCell(r.c)}</td>
+                        <td>${styleCell(r.d)}</td>
+                        <td>${styleCell(r.e)}</td>
+                        <td>${styleCell(r.f)}</td>
+                    </tr>
+                `;
+            }
+
+            // 중간 생략 안내 행 & 최종 행
+            html += `
+                <tr class="h-7 bg-slate-50 text-xs text-slate-400">
+                    <td colspan="8">⋮ (활동지에는 1번 ~ 26번 차례까지 기록할 수 있습니다) ⋮</td>
+                </tr>
+                <tr class="h-11 bg-slate-100 font-black text-sm">
+                    <td colspan="2" class="text-slate-800">최종 점수</td>
+                    <td>${isFilled ? '49점' : ''}</td>
+                    <td class="text-rose-600">${isFilled ? '52점' : ''}</td>
+                    <td class="bg-blue-50/50 text-blue-800">${isFilled ? '48점' : ''}</td>
+                    <td>${isFilled ? '51점' : ''}</td>
+                    <td class="text-rose-600">${isFilled ? '52점' : ''}</td>
+                    <td>${isFilled ? '49점' : ''}</td>
+                </tr>
+            `;
+            tbody.innerHTML = html;
+        }
+
+        // PAGE 3: 1~25번 숫자 그리드 렌더링
+        function renderNumberGrid() {
+            const grid = document.getElementById('number-grid');
+            grid.innerHTML = SITUATION_CARDS.map(card => {
+                const isOpened = openedCards.has(card.id);
+                const isCurrent = currentCardId === card.id;
+
+                let btnClass = 'bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border-emerald-300 font-black';
+                if (isCurrent) {
+                    btnClass = 'bg-amber-400 text-slate-950 border-amber-500 ring-4 ring-amber-200 font-black scale-105 z-10';
+                } else if (isOpened) {
+                    btnClass = 'opened bg-slate-100 text-slate-400 border-slate-200 font-bold';
+                }
+
+                return `
+                    <button onclick="selectSituation(${card.id})" 
+                            class="num-card aspect-square rounded-2xl border-2 text-lg sm:text-xl flex flex-col items-center justify-center relative ${btnClass}">
+                        <span>${card.id}</span>
+                        ${isOpened && !isCurrent ? '<span class="w-1.5 h-1.5 rounded-full bg-slate-400 mt-1"></span>' : ''}
+                    </button>
+                `;
+            }).join('');
+
+            document.getElementById('opened-count').textContent = openedCards.size;
+            renderHistoryStrip();
+        }
+
+        // 특정 상황 카드 선택 및 결과 출력
+        function selectSituation(id) {
+            const card = SITUATION_CARDS.find(c => c.id === id);
+            if (!card) return;
+
+            currentCardId = id;
+            if (!openedCards.has(id)) {
+                openedCards.add(id);
+                historyOrder.push(id);
+            }
+
+            // UI 갱신
+            renderNumberGrid();
+
+            // 우측 패널 전환
+            document.getElementById('situation-empty-state').classList.add('hidden');
+            const detailPanel = document.getElementById('situation-detail-panel');
+            detailPanel.classList.remove('hidden');
+            detailPanel.classList.remove('animate-pop');
+            void detailPanel.offsetWidth; // 리플로우 트리거로 애니메이션 재실행
+            detailPanel.classList.add('animate-pop');
+
+            // 텍스트 바인딩
+            document.getElementById('detail-badge').textContent = `상황 카드 #${card.id}`;
+            document.getElementById('detail-category').textContent = card.category;
+            document.getElementById('detail-title').textContent = card.title;
+            document.getElementById('detail-desc').textContent = card.desc;
+
+            // 창문 유형별 점수 카드 렌더링 (교사용 점수표 기준: +는 위험 증가[붉은색], -는 위험 감소[파란색], 0은 변화 없음)
+            const scoresGrid = document.getElementById('detail-scores-grid');
+            scoresGrid.innerHTML = WINDOW_TYPES.map(win => {
+                const score = card.scores[win.id];
+                let scoreText = '변화 없음 (0)';
+                let cardStyle = 'bg-white border-slate-200 text-slate-500';
+                let badgeStyle = 'bg-slate-100 text-slate-500';
+
+                if (score > 0) {
+                    scoreText = `+${score}점 (위험 증가)`;
+                    cardStyle = 'bg-rose-50/80 border-rose-300 text-rose-950 shadow-sm';
+                    badgeStyle = 'bg-rose-600 text-white';
+                } else if (score < 0) {
+                    scoreText = `${score}점 (위험 감소)`;
+                    cardStyle = 'bg-blue-50/80 border-blue-300 text-blue-950 shadow-sm';
+                    badgeStyle = 'bg-blue-600 text-white';
+                }
+
+                return `
+                    <div class="p-4 rounded-2xl border-2 flex items-center justify-between transition-all ${cardStyle}">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center font-black text-slate-800 shrink-0 shadow-xs">
+                                ${win.code}
+                            </div>
+                            <div>
+                                <p class="font-bold text-sm sm:text-base text-slate-800">${win.name}</p>
+                                <p class="text-xs text-slate-500">${win.shortName}</p>
+                            </div>
+                        </div>
+                        <div class="px-3.5 py-1.5 rounded-xl font-black text-sm sm:text-base flex items-center gap-1 shrink-0 ${badgeStyle}">
+                            <span>${scoreText}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // 아직 뽑지 않은 번호 중 무작위 추첨
+        function pickRandomSituation() {
+            const unopened = SITUATION_CARDS.filter(c => !openedCards.has(c.id));
+            if (unopened.length === 0) {
+                showToast('25개의 모든 상황 카드를 이미 확인했습니다! (규칙에 따라 초기화 후 다시 뽑을 수 있습니다)');
+                return;
+            }
+            const randomIndex = Math.floor(Math.random() * unopened.length);
+            const chosen = unopened[randomIndex];
+            selectSituation(chosen.id);
+            showToast(`무작위 추첨 결과: ${chosen.id}번 상황 카드가 선택되었습니다!`);
+        }
+
+        // 하단 히스토리 뱃지 렌더링
+        function renderHistoryStrip() {
+            const strip = document.getElementById('history-strip');
+            if (historyOrder.length === 0) {
+                strip.innerHTML = '<span class="text-xs text-slate-400">아직 선택된 상황 카드가 없습니다.</span>';
+                return;
+            }
+            strip.innerHTML = historyOrder.map((id, idx) => {
+                const isCurrent = id === currentCardId;
+                const badgeClass = isCurrent 
+                    ? 'bg-amber-400 text-slate-950 font-black border-amber-500' 
+                    : 'bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold border-slate-300';
+                return `
+                    <button onclick="selectSituation(${id})" class="px-2.5 py-1 rounded-lg border text-xs transition-all ${badgeClass}">
+                        ${idx + 1}번째: #${id}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        // 초기화 모달 제어
+        function openResetConfirm() {
+            document.getElementById('reset-modal').classList.remove('hidden');
+        }
+        function closeResetConfirm() {
+            document.getElementById('reset-modal').classList.add('hidden');
+        }
+        function confirmResetBoard() {
+            openedCards.clear();
+            historyOrder = [];
+            currentCardId = null;
+            renderNumberGrid();
+            document.getElementById('situation-detail-panel').classList.add('hidden');
+            document.getElementById('situation-empty-state').classList.remove('hidden');
+            closeResetConfirm();
+            showToast('모든 상황 카드가 초기화되었습니다.');
+        }
+
+        // 토스트 알림 함수
+        let toastTimer = null;
+        function showToast(message) {
+            const toast = document.getElementById('toast-msg');
+            const text = document.getElementById('toast-text');
+            text.textContent = message;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
