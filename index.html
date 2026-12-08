@@ -394,13 +394,28 @@
                             <h3 id="detail-title" class="font-title text-2xl sm:text-3xl text-white leading-snug mb-2">
                                 상황 제목
                             </h3>
-                            <p id="detail-desc" class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                            <p id="detail-desc" class="hidden text-slate-300 text-sm sm:text-base leading-relaxed mt-3 pt-3 border-t border-slate-700/80">
                                 상황 상세 설명이 여기에 표시됩니다.
                             </p>
                         </div>
 
-                        <!-- 창문별 점수 가감 결과 리스트 -->
-                        <div class="p-6 bg-slate-50/70">
+                        <!-- 예측 토론 대기 화면 (점수 공개 전) -->
+                        <div id="prediction-prompt-box" class="p-8 bg-amber-50/60 text-center flex flex-col items-center justify-center min-h-[260px]">
+                            <div class="w-14 h-14 bg-amber-100 text-amber-600 rounded-2xl flex items-center justify-center mb-3 shadow-xs">
+                                <i data-lucide="message-circle-question" class="w-8 h-8"></i>
+                            </div>
+                            <h4 class="font-bold text-lg text-slate-800 mb-1.5">어떤 창문의 위험 점수가 바뀔까요?</h4>
+                            <p class="text-sm text-slate-600 max-w-md mb-6 leading-relaxed">
+                                위 상황 카드를 보고 창문 A~F 중 어떤 창문이 영향을 받을지 학생들과 먼저 예측해 보세요!
+                            </p>
+                            <button onclick="revealSituationResult()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-3.5 rounded-2xl shadow-md hover:shadow-lg flex items-center gap-2 transition-all transform hover:-translate-y-0.5">
+                                <i data-lucide="eye" class="w-5 h-5"></i>
+                                <span>점수 변화 및 이유 공개하기</span>
+                            </button>
+                        </div>
+
+                        <!-- 창문별 점수 가감 결과 리스트 (공개 후 표시) -->
+                        <div id="revealed-scores-box" class="hidden p-6 bg-slate-50/70">
                             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
                                 <h4 class="font-bold text-slate-800 flex items-center gap-2">
                                     <i data-lucide="calculator" class="w-5 h-5 text-emerald-600"></i>
@@ -418,6 +433,23 @@
                         </div>
                     </div>
                 </div>
+            </div>
+
+            <!-- 25장 모두 사용 완료 시 리셋 안내 배너 -->
+            <div id="all-completed-banner" class="hidden bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm animate-pop">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-amber-400 text-slate-950 flex items-center justify-center shrink-0">
+                        <i data-lucide="sparkles" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-slate-900 text-sm sm:text-base">25장의 상황 카드를 모두 사용했습니다!</h4>
+                        <p class="text-xs sm:text-sm text-slate-600">게임 규칙에 따라 26번째 차례를 계속 진행하려면 카드를 리셋한 뒤 다시 뽑아주세요.</p>
+                    </div>
+                </div>
+                <button onclick="openResetConfirm()" class="w-full sm:w-auto bg-amber-500 hover:bg-amber-600 text-white font-bold px-5 py-2.5 rounded-xl shadow-xs flex items-center justify-center gap-2 transition-all shrink-0">
+                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                    <span>25장 카드 리셋하기</span>
+                </button>
             </div>
 
             <!-- 하단: 지금까지 뽑은 상황 기록 히스토리 -->
@@ -705,6 +737,7 @@
         // 2. 상태 관리 변수
         // =========================================================================
         let openedCards = new Set(); // 이미 열어본 카드 번호 저장
+        let revealedCards = new Set(); // 점수까지 공개 완료된 카드 번호 저장
         let historyOrder = [];       // 뽑은 순서 기록
         let currentCardId = null;    // 현재 화면에 크게 표시 중인 카드 ID
 
@@ -901,10 +934,21 @@
             }).join('');
 
             document.getElementById('opened-count').textContent = openedCards.size;
+            
+            // 25장 모두 열었을 때 하단 리셋 안내 배너 표시 제어
+            const completedBanner = document.getElementById('all-completed-banner');
+            if (completedBanner) {
+                if (openedCards.size >= SITUATION_CARDS.length) {
+                    completedBanner.classList.remove('hidden');
+                } else {
+                    completedBanner.classList.add('hidden');
+                }
+            }
+
             renderHistoryStrip();
         }
 
-        // 특정 상황 카드 선택 및 결과 출력
+        // 특정 상황 카드 선택 (먼저 상황 문구만 표시하고 예측 토론 유도)
         function selectSituation(id) {
             const card = SITUATION_CARDS.find(c => c.id === id);
             if (!card) return;
@@ -926,11 +970,45 @@
             void detailPanel.offsetWidth; // 리플로우 트리거로 애니메이션 재실행
             detailPanel.classList.add('animate-pop');
 
-            // 텍스트 바인딩
+            // 헤더 기본 텍스트 바인딩
             document.getElementById('detail-badge').textContent = `상황 카드 #${card.id}`;
             document.getElementById('detail-category').textContent = card.category;
             document.getElementById('detail-title').textContent = card.title;
             document.getElementById('detail-desc').textContent = card.desc;
+
+            // 이미 점수까지 공개된 카드인지 확인하여 상태 분기
+            if (revealedCards.has(id)) {
+                renderRevealedScores(card);
+            } else {
+                document.getElementById('detail-desc').classList.add('hidden');
+                document.getElementById('prediction-prompt-box').classList.remove('hidden');
+                document.getElementById('revealed-scores-box').classList.add('hidden');
+            }
+
+            lucide.createIcons();
+        }
+
+        // 예측 토론 후 버튼 클릭 시 점수 변화 및 이유 공개
+        function revealSituationResult() {
+            if (!currentCardId) return;
+            const card = SITUATION_CARDS.find(c => c.id === currentCardId);
+            if (!card) return;
+
+            revealedCards.add(currentCardId);
+            renderRevealedScores(card);
+            lucide.createIcons();
+        }
+
+        // 공개된 점수 카드 및 설명 렌더링
+        function renderRevealedScores(card) {
+            document.getElementById('detail-desc').classList.remove('hidden');
+            document.getElementById('prediction-prompt-box').classList.add('hidden');
+            
+            const revealedBox = document.getElementById('revealed-scores-box');
+            revealedBox.classList.remove('hidden');
+            revealedBox.classList.remove('animate-pop');
+            void revealedBox.offsetWidth;
+            revealedBox.classList.add('animate-pop');
 
             // 창문 유형별 점수 카드 렌더링 (교사용 점수표 기준: +는 위험 증가[붉은색], -는 위험 감소[파란색], 0은 변화 없음)
             const scoresGrid = document.getElementById('detail-scores-grid');
@@ -967,15 +1045,13 @@
                     </div>
                 `;
             }).join('');
-
-            lucide.createIcons();
         }
 
         // 아직 뽑지 않은 번호 중 무작위 추첨
         function pickRandomSituation() {
             const unopened = SITUATION_CARDS.filter(c => !openedCards.has(c.id));
             if (unopened.length === 0) {
-                showToast('25개의 모든 상황 카드를 이미 확인했습니다! (규칙에 따라 초기화 후 다시 뽑을 수 있습니다)');
+                showToast('25개의 모든 상황 카드를 이미 확인했습니다! 하단 배너에서 리셋 후 다시 뽑을 수 있습니다.');
                 return;
             }
             const randomIndex = Math.floor(Math.random() * unopened.length);
@@ -1013,6 +1089,7 @@
         }
         function confirmResetBoard() {
             openedCards.clear();
+            revealedCards.clear();
             historyOrder = [];
             currentCardId = null;
             renderNumberGrid();
