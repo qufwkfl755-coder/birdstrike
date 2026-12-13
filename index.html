@@ -80,7 +80,7 @@
                     </button>
                     <button onclick="switchTab('board')" id="tab-board" class="tab-btn flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-bold transition-all text-emerald-100 hover:text-white">
                         <i data-lucide="layout-grid" class="w-4 h-4"></i>
-                        <span>3. 상황 카드 (1~25)</span>
+                        <span>3. 상황 카드 (1~12)</span>
                     </button>
                 </nav>
             </div>
@@ -100,7 +100,7 @@
                     <span class="inline-block bg-emerald-900/40 text-emerald-100 text-xs font-bold px-3 py-1 rounded-full mb-3">오늘의 탐구 과제</span>
                     <h2 class="font-title text-2xl sm:text-4xl mb-3 leading-tight">"새에게 가장 위험한 창문을 찾아라!"</h2>
                     <p class="text-emerald-50 text-sm sm:text-base leading-relaxed">
-                        새가 유리창에 자꾸 부딪히는 이유를 알아보고, 우리 학교의 6가지 창문(A~F) 중 어떤 창문이 새에게 가장 위험한지 시뮬레이션해 봅시다. 
+                        새가 유리창에 자꾸 부딪히는 이유를 알아보고, 우리 학교의 6가지 창문(A~F) 중 어떤 창문이 새에게 가장 위험한지 시뮬레이션해 봅시다.
                         모든 창문은 <strong>50점</strong>에서 시작하며, <strong>점수가 높을수록 새에게 위험한 창문</strong>입니다!
                     </p>
                 </div>
@@ -161,7 +161,7 @@
                             <h4 class="font-bold text-lg text-slate-800 mb-2">공격하기 & 점수 기록</h4>
                             <p class="text-sm text-slate-600 leading-relaxed">한 명씩 상황 카드를 고르고 영향을 예측한 뒤 선생님이 점수를 발표합니다. 바뀐 점수를 활동지에 기록합니다. (중복 사용 불가)</p>
                         </div>
-                        <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-amber-700 font-medium">※ 25장 모두 사용 후 리셋 가능</div>
+                        <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-amber-700 font-medium">※ 12장 모두 사용 후 리셋 가능</div>
                     </div>
 
                     <!-- Step 4 -->
@@ -295,7 +295,7 @@
                     <div>
                         <p class="font-bold">선생님 설명 포인트 (가상 시나리오 예시 기준):</p>
                         <ul class="list-disc list-inside mt-1 space-y-1 text-xs sm:text-sm">
-                            <li>위 표는 실제 1~25번 카드가 아닌 <strong>기록 연습용 가상 상황(예시 ①~③)</strong>을 적용한 모습입니다.</li>
+                            <li>위 표는 실제 1~12번 카드가 아닌 <strong>기록 연습용 가상 상황(예시 ①~③)</strong>을 적용한 모습입니다.</li>
                             <li>모든 창문은 <strong>50점</strong>에서 시작하며, 바뀐 점수를 누적해서 계산해 적습니다.</li>
                             <li>예시에서 <strong>C 도서관 창문</strong>을 고른 학생이 <strong>예시 ①(외계인 숲 홀로그램, +2점)</strong> 공격을 받았을 때, 미리 만든 <strong>특수 카드</strong>를 사용해 C 창문의 점수 상승을 방어한 모습입니다!</li>
                         </ul>
@@ -310,21 +310,21 @@
                     <span>이전: 게임 과정</span>
                 </button>
                 <button onclick="switchTab('board')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-3 rounded-xl shadow-md flex items-center gap-2 transition-all">
-                    <span>게임 시작: 상황 카드 (1~25) 열기</span>
+                    <span>게임 시작: 상황 카드 (1~12) 열기</span>
                     <i data-lucide="play" class="w-5 h-5"></i>
                 </button>
             </div>
         </section>
 
         <!-- ========================================================= -->
-        <!-- PAGE 3: 상황 1~25 무작위 선택 및 창문별 점수 가감 화면     -->
+        <!-- PAGE 3: 상황 1~12 무작위 선택 및 창문별 점수 가감 화면     -->
         <!-- ========================================================= -->
         <section id="page-board" class="hidden space-y-6 animate-pop">
             <!-- 상단 컨트롤 헤더 -->
             <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-4">
                 <div class="flex items-center gap-3">
                     <span class="bg-emerald-100 text-emerald-800 font-black px-3 py-1.5 rounded-xl text-sm">
-                        진행 현황: <span id="opened-count">0</span> / 25
+                        진행 현황: <span id="opened-count">0</span> / 12
                     </span>
                     <p class="text-sm text-slate-600 hidden md:block">학생이 고른 번호를 클릭하거나 <strong>무작위 뽑기</strong> 버튼을 누르세요.</p>
                 </div>
@@ -340,21 +340,21 @@
                 </div>
             </div>
 
-            <!-- 메인 2단 그리드: 좌측(1~25 번호판) / 우측(선택된 상황 상세 및 점수 변화) -->
+            <!-- 메인 2단 그리드: 좌측(1~12 번호판) / 우측(선택된 상황 상세 및 점수 변화) -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                
-                <!-- 좌측: 1~25 상황 번호 그리드 (5x5) -->
+
+                <!-- 좌측: 1~12 상황 번호 그리드 (4x3) -->
                 <div class="lg:col-span-5 bg-white p-5 rounded-3xl border border-slate-200 shadow-sm">
                     <div class="flex items-center justify-between mb-4">
                         <h3 class="font-bold text-slate-800 flex items-center gap-2">
                             <i data-lucide="grid" class="w-5 h-5 text-emerald-600"></i>
-                            상황 카드 번호 (1 ~ 25)
+                            상황 카드 번호 (1 ~ 12)
                         </h3>
                         <span class="text-xs text-slate-400">클릭 시 점수 공개</span>
                     </div>
-                    
-                    <div id="number-grid" class="grid grid-cols-5 gap-2.5 sm:gap-3">
-                        <!-- JS로 1~25 버튼 렌더링 -->
+
+                    <div id="number-grid" class="grid grid-cols-4 gap-2.5 sm:gap-3">
+                        <!-- JS로 1~12 버튼 렌더링 -->
                     </div>
 
                     <!-- 범례 -->
@@ -374,7 +374,7 @@
                         </div>
                         <h3 class="font-title text-2xl text-slate-700 mb-2">상황 번호를 선택해 주세요!</h3>
                         <p class="text-slate-500 text-sm max-w-md leading-relaxed">
-                            왼쪽 번호판에서 학생이 뽑은 <strong>1~25번 중 하나</strong>를 클릭하면,<br>
+                            왼쪽 번호판에서 학생이 뽑은 <strong>1~12번 중 하나</strong>를 클릭하면,<br>
                             해당 상황 카드의 내용과 <strong>창문 A~F의 점수 변화</strong>가 크게 표시됩니다.
                         </p>
                     </div>
@@ -388,7 +388,7 @@
                                     상황 #1
                                 </span>
                                 <span id="detail-category" class="text-xs font-bold text-slate-300 bg-slate-800 px-3 py-1 rounded-full">
-                                    반사·기상 요인
+                                    반사
                                 </span>
                             </div>
                             <h3 id="detail-title" class="font-title text-2xl sm:text-3xl text-white leading-snug mb-2">
@@ -435,20 +435,20 @@
                 </div>
             </div>
 
-            <!-- 25장 모두 사용 완료 시 리셋 안내 배너 -->
+            <!-- 12장 모두 사용 완료 시 리셋 안내 배너 -->
             <div id="all-completed-banner" class="hidden bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm animate-pop">
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-xl bg-amber-400 text-slate-950 flex items-center justify-center shrink-0">
                         <i data-lucide="sparkles" class="w-6 h-6"></i>
                     </div>
                     <div>
-                        <h4 class="font-bold text-slate-900 text-sm sm:text-base">25장의 상황 카드를 모두 사용했습니다!</h4>
-                        <p class="text-xs sm:text-sm text-slate-600">게임 규칙에 따라 26번째 차례를 계속 진행하려면 카드를 리셋한 뒤 다시 뽑아주세요.</p>
+                        <h4 class="font-bold text-slate-900 text-sm sm:text-base">12장의 상황 카드를 모두 사용했습니다!</h4>
+                        <p class="text-xs sm:text-sm text-slate-600">게임 규칙에 따라 13번째 차례를 계속 진행하려면 카드를 리셋한 뒤 다시 뽑아주세요.</p>
                     </div>
                 </div>
                 <button onclick="openResetConfirm()" class="w-full sm:w-auto bg-amber-500 hover:bg-amber-600 text-white font-bold px-5 py-2.5 rounded-xl shadow-xs flex items-center justify-center gap-2 transition-all shrink-0">
                     <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
-                    <span>25장 카드 리셋하기</span>
+                    <span>12장 카드 리셋하기</span>
                 </button>
             </div>
 
@@ -473,7 +473,7 @@
                 <i data-lucide="alert-triangle" class="w-6 h-6"></i>
             </div>
             <h3 class="text-lg font-bold text-slate-900 mb-2">진행 기록을 초기화할까요?</h3>
-            <p class="text-sm text-slate-600 mb-6">지금까지 열어본 1~25번 상황 카드 기록이 모두 초기화되어 처음부터 다시 시작합니다.</p>
+            <p class="text-sm text-slate-600 mb-6">지금까지 열어본 1~12번 상황 카드 기록이 모두 초기화되어 처음부터 다시 시작합니다.</p>
             <div class="flex gap-2 justify-end">
                 <button onclick="closeResetConfirm()" class="px-4 py-2 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100">취소</button>
                 <button onclick="confirmResetBoard()" class="px-4 py-2 rounded-xl text-sm font-bold bg-rose-600 hover:bg-rose-700 text-white shadow-sm">네, 초기화합니다</button>
@@ -489,7 +489,7 @@
 
     <script>
         // =========================================================================
-        // 1. 데이터 정의: 활동지 기준 창문 A~F 및 1~25번 상황 카드 + 교사용 점수표
+        // 1. 데이터 정의: 활동지 기준 창문 A~F 및 1~12번 상황 카드 + 교사용 점수표
         // =========================================================================
         const WINDOW_TYPES = [
             {
@@ -554,182 +554,92 @@
             }
         ];
 
-        // 1~25번 상황 카드 및 교사용 점수표 (+ 위험 증가, - 위험 감소, 0 변화 없음)
+        // 1~12번 상황 카드 및 교사용 점수표 (+ 위험 증가, - 위험 감소, 0 변화 없음)
+        // 12장 합계: A +2, B +3, C +2, D +1, E +2, F +4
         const SITUATION_CARDS = [
             {
                 id: 1,
-                category: '반사·기상',
-                title: '맑은 날, 유리에 하늘과 구름이 선명하게 비친다',
-                desc: '하늘이 비치는 통유리 구조인 도서관 창문(C)과 큰 유리창인 급식실 창문(A)이 거울처럼 하늘을 반사해 새가 열린 공간으로 착각하기 쉽습니다.',
-                scores: { winA: 1, winB: 0, winC: 3, winD: 0, winE: 0, winF: 0 }
+                category: '반사',
+                title: '맑은 날, 유리에 하늘·구름과 건너편 숲이 거울처럼 비친다',
+                desc: '통유리인 도서관 창문(C)에는 하늘과 구름이 거울처럼 선명하게 비치고, 나무가 앞에 있는 급식실 창문(A)과 뒷산을 향한 계단 창문(F)에도 하늘과 숲이 비쳐 새가 열린 공간으로 착각하고 날아들기 쉽습니다.',
+                scores: { winA: 2, winB: 0, winC: 3, winD: 0, winE: 0, winF: 1 }
             },
             {
                 id: 2,
-                category: '반사·자연',
-                title: '해 질 무렵, 유리에 건너편 숲이 거울처럼 비친다',
-                desc: '뒷산을 마주 본 계단 창문(F)과 넓은 통유리인 도서관 창문(C)에 주변 숲 풍경이 비쳐 새들이 숲으로 날아들려다 충돌할 위험이 커집니다.',
-                scores: { winA: 0, winB: 0, winC: 1, winD: 0, winE: 0, winF: 3 }
+                category: '생태·먹이',
+                title: '창 앞 나무에 열매가 열려 새가 모여든다',
+                desc: '창 앞에 나무가 있는 급식실 창문(A)과 뒷산 숲과 맞닿은 계단 창문(F) 주변으로 열매를 먹으러 새들이 몰려들면서 유리창에 부딪힐 가능성이 높아집니다.',
+                scores: { winA: 3, winB: 0, winC: 0, winD: 0, winE: 0, winF: 1 }
             },
             {
                 id: 3,
+                category: '예방·저감',
+                title: '창 바깥에 그물망(방충망)을 새로 설치했다',
+                desc: '나무와 맞닿아 위험도가 높던 급식실(A)과 계단 창문(F) 바깥에 그물망을 설치하면 유리의 빛 반사가 줄고 완충 역할을 해 위험도가 낮아집니다.',
+                scores: { winA: -2, winB: 0, winC: 0, winD: 0, winE: 0, winF: -3 }
+            },
+            {
+                id: 4,
                 category: '투명·구조',
                 title: '유리 너머 반대편 하늘이 그대로 보인다',
                 desc: '양쪽이 투명한 유리로 되어 있는 연결통로 창문(B)은 너머의 하늘과 풍경이 그대로 뚫려 보여 새가 통과할 수 있는 길로 오인하게 됩니다.',
                 scores: { winA: 0, winB: 3, winC: 0, winD: 0, winE: 0, winF: 0 }
             },
             {
-                id: 4,
-                category: '건축·면적',
-                title: '공사로 유리 면적이 넓어졌다',
-                desc: '원래 유리창이 큰 급식실(A)과 통유리 구조인 도서관 창문(C)의 유리 면적이 더욱 넓어지면서 새가 부딪힐 수 있는 위험 면적이 커졌습니다.',
-                scores: { winA: 1, winB: 0, winC: 2, winD: 0, winE: 0, winF: 0 }
-            },
-            {
                 id: 5,
-                category: '생태·먹이',
-                title: '창 앞 나무에 열매가 열려 새가 모여든다',
-                desc: '창 앞에 나무가 있는 급식실(A)과 뒷산 숲과 인접한 계단 창문(F) 주변으로 먹이를 찾는 새들이 몰려들면서 유리창 충돌 빈도가 높아집니다.',
-                scores: { winA: 2, winB: 0, winC: 0, winD: 0, winE: 0, winF: 1 }
-            },
-            {
-                id: 6,
-                category: '생태·환경',
-                title: '창 가까이의 나뭇가지가 무성해졌다',
-                desc: '나무가 바로 앞에 있는 급식실(A)과 뒷산 나무들과 맞닿은 계단 창문(F) 근처에서 새들이 나뭇가지 사이를 오가다 유리에 부딪힐 위험이 증가합니다.',
-                scores: { winA: 2, winB: 0, winC: 0, winD: 0, winE: 0, winF: 1 }
-            },
-            {
-                id: 7,
-                category: '실내·투명',
-                title: '창 안쪽의 큰 화분들이 밖에서도 잘 보인다',
-                desc: '투명한 통유리 구조인 연결통로(B)와 도서관 창문(C) 너머로 실내 식물이 비치면서, 새들이 안쪽 나무에 앉으려고 날아들다 충돌할 수 있습니다.',
-                scores: { winA: 0, winB: 1, winC: 1, winD: 0, winE: 0, winF: 0 }
-            },
-            {
-                id: 8,
-                category: '기상·서식지',
+                category: '생태·서식지',
                 title: '비가 온 뒤 창 앞에 물웅덩이가 생겼다',
                 desc: '연못 근처에 위치한 현관 유리문(E) 주변에 물웅덩이까지 생기면서 물을 마시거나 목욕하러 오는 새들이 집중되어 충돌 위험이 높아집니다.',
                 scores: { winA: 0, winB: 0, winC: 0, winD: 0, winE: 2, winF: 0 }
             },
             {
-                id: 9,
-                category: '생태·먹이',
-                title: '음식 부스러기를 먹으러 새들이 찾아온다',
-                desc: '음식물이 오가는 급식실 창문(A)과 학생들이 드나드는 현관 유리문(E) 주변으로 먹이를 찾아 새들이 모여들면서 충돌 가능성이 커집니다.',
-                scores: { winA: 1, winB: 0, winC: 0, winD: 0, winE: 1, winF: 0 }
-            },
-            {
-                id: 10,
-                category: '생태·계절',
-                title: '철새 이동 시기에 새 떼가 날아왔다',
-                desc: '물가(연못) 근처인 현관 창문(E)과 숲(뒷산)을 향한 계단 창문(F)은 철새들이 쉬어가기 좋은 환경이라 이동 시기에 충돌 위험이 크게 오릅니다.',
-                scores: { winA: 0, winB: 0, winC: 0, winD: 0, winE: 2, winF: 2 }
-            },
-            {
-                id: 11,
+                id: 6,
                 category: '야간·조명',
                 title: '밤늦게까지 실내 불을 환하게 켜 둔다',
                 desc: '밤에도 불이 켜져 있기 쉬운 연결통로(B), 도서관(C), 교실 창문(D)은 야간에 이동하는 새들이 불빛에 이끌려 날아들 위험이 생깁니다.',
                 scores: { winA: 0, winB: 1, winC: 1, winD: 1, winE: 0, winF: 0 }
             },
             {
-                id: 12,
-                category: '충돌 증거',
-                title: '유리에 새가 부딪힌 흔적(깃털, 자국)이 발견됐다',
-                desc: '반대편이 뚫려 보이는 연결통로(B)와 이미 깃털이 발견된 뒷산 쪽 계단 창문(F)에서 실제 충돌 흔적이 확인되어 즉각적인 조치가 필요한 위험 창문임이 드러났습니다.',
-                scores: { winA: 0, winB: 3, winC: 0, winD: 0, winE: 0, winF: 3 }
+                id: 7,
+                category: '예방·저감',
+                title: '유리 바깥면에 무늬(스티커, 점, 줄, 포스터)를 촘촘하게 붙였다',
+                desc: '유리 바깥면에 무늬나 포스터를 촘촘하게 붙이면 새가 유리를 투명한 통로나 하늘이 아닌 막힌 벽으로 인식하게 되어, 연결통로(B)·도서관(C)·현관 유리문(E)의 충돌 위험이 줄어듭니다.',
+                scores: { winA: 0, winB: -2, winC: -2, winD: 0, winE: -1, winF: 0 }
             },
             {
-                id: 13,
+                id: 8,
+                category: '생태·계절',
+                title: '철새 이동 시기에 새 떼가 날아왔다',
+                desc: '물가(연못) 근처인 현관 창문(E)과 숲(뒷산)을 향한 계단 창문(F)은 철새들이 쉬어가기 좋은 환경이라 이동 시기에 충돌 위험이 크게 오릅니다.',
+                scores: { winA: 0, winB: 0, winC: 0, winD: 0, winE: 2, winF: 2 }
+            },
+            {
+                id: 9,
                 category: '유지·관리',
-                title: '아이들이 장난치며 유리에 손자국을 냈다',
-                desc: '작은 손자국 정도는 유리의 투명도나 반사를 크게 가리지 못해 새들이 장애물로 인식하기 어려우므로 모든 창문의 위험도에 변화가 없습니다.',
-                scores: { winA: 0, winB: 0, winC: 0, winD: 0, winE: 0, winF: 0 }
+                title: '방충망을 청소하려고 떼어 냈다',
+                desc: '그동안 방충망 덕분에 빛 반사가 줄고 안전했던 교실 창문(D)에서 방충망이 사라지면서 투명한 유리가 그대로 노출되어 위험도가 오릅니다.',
+                scores: { winA: 0, winB: 0, winC: 0, winD: 2, winE: 0, winF: 0 }
             },
             {
-                id: 14,
-                category: '예방·저감',
-                title: '창 바깥에 그물망(방충망)을 새로 설치했다',
-                desc: '나무와 맞닿아 위험도가 높던 급식실(A)과 계단 창문(F) 바깥에 그물망을 설치하면 유리의 빛 반사가 줄고 완충 역할을 해 위험도가 크게 낮아집니다.',
-                scores: { winA: -3, winB: 0, winC: 0, winD: 0, winE: 0, winF: -3 }
-            },
-            {
-                id: 15,
-                category: '예방·저감',
-                title: '축제 홍보 포스터를 유리 바깥면에 빽빽하게 붙였다',
-                desc: '유리 바깥면에 포스터를 촘촘히 붙이면 새들이 현관 유리문(E)을 투명한 통로가 아닌 막힌 벽으로 인식하게 되어 충돌 위험이 줄어듭니다.',
-                scores: { winA: 0, winB: 0, winC: 0, winD: 0, winE: -2, winF: 0 }
-            },
-            {
-                id: 16,
-                category: '예방·저감',
-                title: '유리 바깥면에 무늬(스티커, 점, 줄)를 촘촘하게 넣었다',
-                desc: '투명성과 반사가 심했던 연결통로(B)와 도서관 통유리(C) 바깥면에 촘촘한 무늬를 넣으면 새가 유리의 존재를 명확히 인지해 위험도가 크게 감소합니다.',
-                scores: { winA: 0, winB: -2, winC: -3, winD: 0, winE: 0, winF: 0 }
-            },
-            {
-                id: 17,
-                category: '사고·놀람',
-                title: '체육 시간에 날아온 공에 놀라 새들이 갑자기 날아오른다',
-                desc: '운동장과 가까운 급식실(A)과 현관 유리문(E) 주변에 머물던 새들이 갑작스러운 소음과 움직임에 놀라 당황해 날아오르다 유리에 부딪힐 수 있습니다.',
-                scores: { winA: 1, winB: 0, winC: 0, winD: 0, winE: 1, winF: 0 }
-            },
-            {
-                id: 18,
-                category: '예방·저감',
-                title: '유리의 반사를 줄이는 바깥 차양을 설치했다',
-                desc: '바깥 차양이 햇빛을 가려주면서 하늘과 주변 풍경이 거울처럼 비치던 도서관 창문(C)과 현관 유리문(E)의 반사 위험이 줄어듭니다.',
-                scores: { winA: 0, winB: 0, winC: -1, winD: 0, winE: -1, winF: 0 }
-            },
-            {
-                id: 19,
-                category: '예방·저감',
-                title: '밤에는 불을 끄거나 블라인드를 내린다',
-                desc: '야간에 실내 불빛이 밖으로 새어 나가는 것을 막아주어 연결통로(B)와 도서관 창문(C)으로 새들이 유인되어 충돌하는 위험을 낮춰줍니다.',
-                scores: { winA: 0, winB: -1, winC: -1, winD: 0, winE: 0, winF: 0 }
-            },
-            {
-                id: 20,
+                id: 10,
                 category: '예방·저감',
                 title: '창 앞의 새 먹이통을 멀리 옮겼다',
                 desc: '창문 바로 근처로 새들을 불러모으던 먹이 유인이 사라지면서 급식실 창문(A)과 현관 유리문(E) 주변의 충돌 위험이 감소합니다.',
                 scores: { winA: -1, winB: 0, winC: 0, winD: 0, winE: -1, winF: 0 }
             },
             {
-                id: 21,
-                category: '유지·관리',
-                title: '방충망을 청소하려고 떼어 냈다',
-                desc: '그동안 방충망 덕분에 빛 반사가 줄고 안전했던 교실 창문(D)에서 방충망이 사라지면서 투명한 유리가 그대로 노출되어 위험도가 크게 오릅니다.',
-                scores: { winA: 0, winB: 0, winC: 0, winD: 3, winE: 0, winF: 0 }
+                id: 11,
+                category: '충돌 증거',
+                title: '유리에 새가 부딪힌 흔적(깃털, 자국)이 발견됐다',
+                desc: '반대편이 뚫려 보이는 연결통로(B)와 이미 깃털이 발견된 뒷산 쪽 계단 창문(F)에서 실제 충돌 흔적이 확인되었습니다. 이 카드는 위험의 원인이 아니라, 충돌이 실제로 일어났다는 증거를 알려 줍니다.',
+                scores: { winA: 0, winB: 2, winC: 0, winD: 0, winE: 0, winF: 3 }
             },
             {
-                id: 22,
-                category: '유지·관리',
-                title: '대청소 날, 유리를 닦아 아주 깨끗해졌다',
-                desc: '유리가 깨끗해질수록 투명도와 거울 반사 효과가 더욱 선명해져 급식실(A), 도서관(C), 교실(D), 현관(E) 창문을 새가 알아보기 어려워집니다.',
-                scores: { winA: 1, winB: 0, winC: 1, winD: 1, winE: 1, winF: 0 }
-            },
-            {
-                id: 23,
-                category: '실내·투명',
-                title: '유리문 너머 안쪽 정원이 훤히 보인다',
-                desc: '현관 유리문(E) 너머로 안쪽 정원의 녹지가 훤히 들여다보이면 새들이 바깥 자연과 이어진 공간으로 착각해 유리문으로 돌진할 위험이 커집니다.',
-                scores: { winA: 0, winB: 0, winC: 0, winD: 0, winE: 2, winF: 0 }
-            },
-            {
-                id: 24,
-                category: '생태·먹이',
-                title: '환경 동아리가 창 가까이에 새 모이대를 설치했다',
-                desc: '창 앞에 나무가 있는 급식실 창문(A) 가까이에 모이대까지 설치되면 새들이 유리창 바로 앞까지 자주 드나들게 되어 충돌 위험이 높아집니다.',
-                scores: { winA: 2, winB: 0, winC: 0, winD: 0, winE: 0, winF: 0 }
-            },
-            {
-                id: 25,
+                id: 12,
                 category: '예방·저감',
-                title: '유리 안쪽에 단열 에어캡(뽁뽁이)을 붙였다',
-                desc: '불투명한 에어캡이 유리 너머 반대편 풍경을 가려주면서, 양쪽이 뚫려 보이던 연결통로 창문(B)의 착시 현상을 줄여 위험도를 낮춰줍니다.',
-                scores: { winA: 0, winB: -1, winC: 0, winD: 0, winE: 0, winF: 0 }
+                title: '밤에는 불을 끄거나 블라인드를 내린다',
+                desc: '밤에 실내 불빛이 밖으로 새어 나가는 것을 막아 연결통로(B)로 새들이 유인되는 위험이 줄고, 불을 끄거나 블라인드를 내리기 쉬운 교실 창문(D)은 위험이 더 크게 낮아집니다.',
+                scores: { winA: 0, winB: -1, winC: 0, winD: -2, winE: 0, winF: 0 }
             }
         ];
 
@@ -858,7 +768,7 @@
                 </tr>
             `;
 
-            // 실제 1~25번 카드와 겹치지 않는 가상 시나리오 예시 데이터
+            // 실제 1~12번 카드와 겹치지 않는 가상 시나리오 예시 데이터
             const sampleRows = [
                 { turn: '1', card: '예시① (숲 홀로그램)', a: '51 (+1)', b: '50', c: '50 (🛡️방어!)', d: '50', e: '52 (+2)', f: '50' },
                 { turn: '2', card: '예시② (투명 망토 덮기)', a: '51', b: '52 (+2)', c: '50', d: '51 (+1)', e: '52', f: '50' },
@@ -910,7 +820,7 @@
             tbody.innerHTML = html;
         }
 
-        // PAGE 3: 1~25번 숫자 그리드 렌더링
+        // PAGE 3: 1~12번 숫자 그리드 렌더링
         function renderNumberGrid() {
             const grid = document.getElementById('number-grid');
             grid.innerHTML = SITUATION_CARDS.map(card => {
@@ -925,8 +835,8 @@
                 }
 
                 return `
-                    <button onclick="selectSituation(${card.id})" 
-                            class="num-card aspect-square rounded-2xl border-2 text-lg sm:text-xl flex flex-col items-center justify-center relative ${btnClass}">
+                    <button onclick="selectSituation(${card.id})"
+                            class="num-card aspect-square rounded-2xl border-2 text-xl sm:text-2xl flex flex-col items-center justify-center relative ${btnClass}">
                         <span>${card.id}</span>
                         ${isOpened && !isCurrent ? '<span class="w-1.5 h-1.5 rounded-full bg-slate-400 mt-1"></span>' : ''}
                     </button>
@@ -934,8 +844,8 @@
             }).join('');
 
             document.getElementById('opened-count').textContent = openedCards.size;
-            
-            // 25장 모두 열었을 때 하단 리셋 안내 배너 표시 제어
+
+            // 12장 모두 열었을 때 하단 리셋 안내 배너 표시 제어
             const completedBanner = document.getElementById('all-completed-banner');
             if (completedBanner) {
                 if (openedCards.size >= SITUATION_CARDS.length) {
@@ -1003,7 +913,7 @@
         function renderRevealedScores(card) {
             document.getElementById('detail-desc').classList.remove('hidden');
             document.getElementById('prediction-prompt-box').classList.add('hidden');
-            
+
             const revealedBox = document.getElementById('revealed-scores-box');
             revealedBox.classList.remove('hidden');
             revealedBox.classList.remove('animate-pop');
@@ -1051,7 +961,7 @@
         function pickRandomSituation() {
             const unopened = SITUATION_CARDS.filter(c => !openedCards.has(c.id));
             if (unopened.length === 0) {
-                showToast('25개의 모든 상황 카드를 이미 확인했습니다! 하단 배너에서 리셋 후 다시 뽑을 수 있습니다.');
+                showToast('12개의 모든 상황 카드를 이미 확인했습니다! 하단 배너에서 리셋 후 다시 뽑을 수 있습니다.');
                 return;
             }
             const randomIndex = Math.floor(Math.random() * unopened.length);
@@ -1069,8 +979,8 @@
             }
             strip.innerHTML = historyOrder.map((id, idx) => {
                 const isCurrent = id === currentCardId;
-                const badgeClass = isCurrent 
-                    ? 'bg-amber-400 text-slate-950 font-black border-amber-500' 
+                const badgeClass = isCurrent
+                    ? 'bg-amber-400 text-slate-950 font-black border-amber-500'
                     : 'bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold border-slate-300';
                 return `
                     <button onclick="selectSituation(${id})" class="px-2.5 py-1 rounded-lg border text-xs transition-all ${badgeClass}">
